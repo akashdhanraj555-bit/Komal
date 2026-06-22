@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komal, I Love You 3000 ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0003, #4a000b, #7a0010);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #fff;
+        }
+
+        #startScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4a000b, #1a0003);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .start-btn {
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            background: linear-gradient(45deg, #d32f2f, #fbc02d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(251, 192, 45, 0.6);
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(211, 47, 47, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(251, 192, 45, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(211, 47, 47, 0.5); }
+        }
+
+        .container {
+            background: rgba(20, 20, 20, 0.85);
+            padding: 35px 25px;
+            border-radius: 25px;
+            border: 2px solid #fbc02d;
+            box-shadow: 0 0 30px rgba(251, 192, 45, 0.3);
+            max-width: 85%;
+            width: 380px;
+            z-index: 10;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .ironman-container {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px auto;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            color: #fbc02d;
+            text-shadow: 0 0 10px rgba(251, 192, 45, 0.4);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        button.choice-btn {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d4d, #d32f2f);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 20px #ff4d4d;
+        }
+
+        #noBtn {
+            background-color: #555;
+            color: #ddd;
+        }
+
+        .footer {
+            margin-top: 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fbc02d;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .falling-emoji {
+            position: absolute;
+            top: -50px;
+            animation: fall linear forwards;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Start Screen -->
+    <div id="startScreen">
+        <button class="start-btn" onclick="startProposal()">Tap to Open, Komal ✨</button>
+    </div>
+
+    <!-- Avengers Theme Song (Updated Link) -->
+    <audio id="loveSong" src="https://archive.org/download/avengers-theme-song/Avengers%20Theme%20Song.mp3" loop></audio>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContainer">
+        
+        <!-- Cute SVG Iron Man -->
+        <div class="ironman-container">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <circle cx="50" cy="45" r="35" fill="#e53935"/>
+                <path d="M25 35 Q50 22 75 35 Q80 58 72 68 Q50 78 28 68 Z" fill="#fbc02d"/>
+                <rect x="34" y="44" width="12" height="6" rx="2" fill="#00e5ff" filter="drop-shadow(0px 0px 4px #00e5ff)"/>
+                <rect x="54" y="44" width="12" height="6" rx="2" fill="#00e5ff" filter="drop-shadow(0px 0px 4px #00e5ff)"/>
+                <circle cx="30" cy="56" r="3" fill="#ff8a80" opacity="0.6"/>
+                <circle cx="70" cy="56" r="3" fill="#ff8a80" opacity="0.6"/>
+                <path d="M46 59 Q50 63 54 59" stroke="#e53935" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <circle cx="50" cy="88" r="7" fill="#00e5ff" filter="drop-shadow(0px 0px 5px #00e5ff)"/>
+                <polygon points="50,83 45,91 55,91" fill="#fff"/>
+            </svg>
+        </div>
+
+        <h1 id="mainText">I love you 3000 Komal</h1>
+        <h2 id="subText">Will you marry me?</h2>
+        
+        <div class="btn-container" id="authButtons">
+            <button id="yesBtn" class="choice-btn" onclick="celebrateYes()">Yes</button>
+            <button id="noBtn" class="choice-btn" onclick="doNothing()">No</button>
+        </div>
+        
+        <div class="footer">Your Akash dhanraj</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function startProposal() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('mainContainer').style.display = 'block';
+            
+            const song = document.getElementById('loveSong');
+            song.play().catch(e => console.log("Audio play blocked", e));
+
+            setInterval(createHeart, 400);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerText = '❤️';
+            heart.classList.add('falling-emoji');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's'; 
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * (canvas.height * 0.5);
+                this.speed = Math.random() * 4 + 4;
+                this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    explode(this.x, this.y, this.color);
+                    return false;
+                }
+                return true;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, 3, 3);
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 5 + 1;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.015;
+            }
+            update() {
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+                this.speed *= 0.98;
+                this.alpha -= this.decay;
+                return this.alpha > 0;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function explode(x, y, color) {
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            fireworks = fireworks.filter(f => {
+                f.update();
+                f.draw();
+                return true;
+            });
+            
+            fireworks = fireworks.filter(f => f.y > f.targetY);
+
+            particles = particles.filter(p => {
+                const keep = p.update();
+                if (keep) p.draw();
+                return keep;
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        function celebrateYes() {
+            document.getElementById('mainText').innerText = "I Knew It! ❤️ 3000";
+            document.getElementById('subText').innerText = "Welcome to my EndGame! 😘";
+            document.getElementById('authButtons').style.display = 'none';
+
+            setInterval(() => {
+                fireworks.push(new Firework());
+            }, 150);
+
+            const loveEmojis = ['❤️', '💖', '😘', '💋', '🥰', '💥'];
+            setInterval(() => {
+                const randomEmoji = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
+                const emoji = document.createElement('div');
+                emoji.innerText = randomEmoji;
+                emoji.classList.add('falling-emoji');
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                emoji.style.fontSize = '28px';
+                document.body.appendChild(emoji);
+                setTimeout(() => { emoji.remove(); }, 4000);
+            }, 60);
+        }
+
+        function doNothing() {
+        }
+    </script>
+</body>
+</html>
